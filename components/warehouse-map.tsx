@@ -3,6 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { MapPin, Navigation, Clock, Phone, Truck, CheckCircle, ExternalLink, Package } from 'lucide-react';
+import { VANSTRO_IMAGES } from './vanstro-images';
 
 export default function WarehouseMap() {
   return (
@@ -11,7 +12,7 @@ export default function WarehouseMap() {
         {/* Left: Warehouse photo & simulated aerial landmark map */}
         <div className="lg:col-span-7 relative min-h-[320px] sm:min-h-[380px] bg-stone-900 flex flex-col justify-between overflow-hidden">
           <Image
-            src="/src/assets/images/vanstro_winnipeg_warehouse_1794345757833.jpg"
+            src={VANSTRO_IMAGES.winnipegWarehouse}
             alt="VanStro Winnipeg Trade Counter & Pickup Bays at 856 Century Street"
             fill
             className="object-cover"
@@ -22,9 +23,8 @@ export default function WarehouseMap() {
 
           {/* Top badge */}
           <div className="relative z-10 p-5 flex items-center justify-between">
-            <div className="bg-[#003f3f]/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-teal-600/30 text-white text-xs font-semibold flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#f28a0b]" />
-              <span>Direct Trade & Public Pickup Facility</span>
+            <div className="bg-[#003f3f]/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-teal-600/30 text-white text-xs font-semibold">
+              Direct Trade &amp; Public Pickup Facility
             </div>
             <span className="text-[11px] font-mono bg-black/60 text-stone-300 px-2.5 py-1 rounded-md backdrop-blur-sm">
               Bay 3 & Will Call
@@ -67,8 +67,8 @@ export default function WarehouseMap() {
         <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-stone-50">
           <div className="space-y-5">
             <div>
-              <span className="text-xs uppercase font-bold tracking-wider text-[#003f3f]">
-                Local Order Logistics
+              <span className="text-xs font-mono font-semibold text-[#f28a0b]">
+                Local Order Logistics · 856 Century St
               </span>
               <h4 className="text-2xl font-bold text-stone-900 mt-1">
                 Pick Up in Winnipeg at 856 Century Street

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import DealerLandingPage from './dealer-landing-page';
 import LandingPage from './landing-page';
 import B15ProductPage from './b15-product-page';
+import VideoGuidesPage from './video-guides-page';
 import BookingModal from './booking-modal';
 import QuoteModal from './quote-modal';
 import {
@@ -15,18 +16,17 @@ import {
   ZoomOut,
   Calendar,
   Sparkles,
-  Phone,
-  Ruler,
   Briefcase,
-  Package
+  Package,
+  PlayCircle
 } from 'lucide-react';
 
 type ViewMode = 'split' | 'desktop' | 'mobile' | 'full';
-type PageMode = 'b15' | 'dealer' | 'catalog';
+type PageMode = 'catalog' | 'b15' | 'video' | 'dealer';
 
 export default function MockupViewer() {
   const [viewMode, setViewMode] = useState<ViewMode>('split');
-  const [pageMode, setPageMode] = useState<PageMode>('b15');
+  const [pageMode, setPageMode] = useState<PageMode>('video');
   const [desktopZoom, setDesktopZoom] = useState<number>(0.85);
 
   // Booking & Quote modals
@@ -46,6 +46,17 @@ export default function MockupViewer() {
   };
 
   const renderActivePage = (isMobile = false) => {
+    if (pageMode === 'video') {
+      return (
+        <VideoGuidesPage
+          onOpenQuoteModal={handleOpenQuote}
+          onNavigateToHome={() => setPageMode('catalog')}
+          onNavigateToB15={() => setPageMode('b15')}
+          onNavigateToDealer={() => setPageMode('dealer')}
+          isMobileMockup={isMobile}
+        />
+      );
+    }
     if (pageMode === 'b15') {
       return (
         <B15ProductPage
@@ -66,6 +77,8 @@ export default function MockupViewer() {
     return (
       <LandingPage
         onOpenQuoteModal={handleOpenQuote}
+        onNavigateToB15={() => setPageMode('b15')}
+        onNavigateToDealer={() => setPageMode('dealer')}
         isMobileMockup={isMobile}
       />
     );
@@ -85,32 +98,62 @@ export default function MockupViewer() {
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-white tracking-tight">VanStro</span>
                 <span className="text-stone-500">·</span>
-                <span className="text-xs font-mono text-[#f28a0b]">Winnipeg Dealer Network</span>
+                <span className="text-xs font-mono text-[#f28a0b]">
+                  {pageMode === 'dealer' ? 'Authorized Dealer Page' : 'www.vanstro.ca Brand Main Site'}
+                </span>
               </div>
               <p className="text-[11px] text-stone-400 hidden sm:block">
-                856 Century Street · 免费上门测量 · 3D设计 · 城内送装一条龙
+                {pageMode === 'dealer'
+                  ? '经销商专页预览 · 免费上门测量 · 3D设计 · 城内送装一条龙'
+                  : '品牌主站预览 · 856 Century St, Winnipeg · ¾" 实木多层板 RTA 橱柜与浴室柜'}
               </p>
             </div>
           </div>
 
-          {/* Page Type Selector: B15 PDP vs Dealer Services vs Main Catalog */}
+          {/* Page Type Selector: Homepage vs B15 PDP vs Video Guides vs Dealer Services */}
           <div className="flex items-center p-1 bg-stone-900 rounded-xl border border-stone-800">
             <button
+              onClick={() => setPageMode('catalog')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                pageMode === 'catalog'
+                  ? 'bg-[#003f3f] text-white shadow-xs'
+                  : 'text-stone-400 hover:text-stone-200'
+              }`}
+              title="VanStro 主站首页转化优化版 (www.vanstro.ca)"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>主站首页</span>
+            </button>
+
+            <button
               onClick={() => setPageMode('b15')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 pageMode === 'b15'
-                  ? 'bg-[#f28a0b] text-white shadow-xs'
+                  ? 'bg-[#003f3f] text-white shadow-xs'
                   : 'text-stone-400 hover:text-stone-200'
               }`}
               title="Base Cabinet B15 产品详情页视觉与漏斗优化"
             >
               <Package className="w-3.5 h-3.5" />
-              <span>B15 商品详情页优化</span>
+              <span>B15 详情页</span>
+            </button>
+
+            <button
+              onClick={() => setPageMode('video')}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                pageMode === 'video'
+                  ? 'bg-[#f28a0b] text-white shadow-xs'
+                  : 'text-stone-400 hover:text-stone-200'
+              }`}
+              title="VanStro 视频安装指南重构版 (www.vanstro.ca/video-guides.html)"
+            >
+              <PlayCircle className="w-3.5 h-3.5" />
+              <span>视频安装指南</span>
             </button>
 
             <button
               onClick={() => setPageMode('dealer')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 pageMode === 'dealer'
                   ? 'bg-[#003f3f] text-white shadow-xs'
                   : 'text-stone-400 hover:text-stone-200'
@@ -119,18 +162,6 @@ export default function MockupViewer() {
             >
               <Briefcase className="w-3.5 h-3.5" />
               <span>经销商服务页</span>
-            </button>
-
-            <button
-              onClick={() => setPageMode('catalog')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                pageMode === 'catalog'
-                  ? 'bg-[#003f3f] text-white shadow-xs'
-                  : 'text-stone-400 hover:text-stone-200'
-              }`}
-              title="主站 RTA 选购页面"
-            >
-              <span>主站首页</span>
             </button>
           </div>
 
@@ -216,11 +247,20 @@ export default function MockupViewer() {
             )}
 
             <button
-              onClick={() => handleOpenBooking()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#f28a0b] hover:bg-[#d97706] text-white font-bold text-xs shadow-xs transition-colors shrink-0"
+              onClick={() => (pageMode === 'dealer' ? handleOpenBooking() : handleOpenQuote())}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#f28a0b] hover:bg-[#d97706] text-white font-bold text-xs shadow-xs transition-colors shrink-0 whitespace-nowrap"
             >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>预约免费测量</span>
+              {pageMode === 'dealer' ? (
+                <>
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>预约免费测量</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>获取整厨报价 &amp; 3D图</span>
+                </>
+              )}
             </button>
           </div>
         </div>
@@ -234,17 +274,23 @@ export default function MockupViewer() {
             <div className="flex flex-wrap items-center justify-between text-xs text-stone-400 border-b border-stone-800 pb-3">
               <div className="flex items-center gap-3">
                 <span className="font-bold text-white">
-                  {pageMode === 'b15'
+                  {pageMode === 'video'
+                    ? 'Video Guides 视频安装指南 (video-guides.html)：交互式章节播放器 & 转化闭环双模对比'
+                    : pageMode === 'b15'
                     ? 'Base Cabinet B15 详情页：视觉升级 & 高转化营销漏斗双模对比'
                     : pageMode === 'dealer'
                     ? '经销商服务专页：桌面端与移动端双模对比'
-                    : 'VanStro RTA 主站商品页：双模对比'}
+                    : 'VanStro 主站首页 (www.vanstro.ca)：高转化漏斗优化双模对比'}
                 </span>
                 <span className="text-stone-600">|</span>
                 <span>
-                  {pageMode === 'b15'
-                    ? '保留品牌核心方向，强化 3/4" 实木多层板对比、安装格式选择、关联加购与整厨 3D 设计引流漏斗'
-                    : '针对温尼伯搜索 "RTA kitchen cabinets in Winnipeg" 以及寻找本地上门量尺、3D出图、安装一条龙服务的客户'}
+                  {pageMode === 'video'
+                    ? '品牌主站教学中心：分章节组装演示、SKU 筛选库、4 步工序清单、配套 PDF 手册预览与直达商品/3D 报价漏斗'
+                    : pageMode === 'b15'
+                    ? '品牌主站单品页：强化 3/4" 实木多层板规格书、交互式 CAD 图纸、12 个月质保与下单转化'
+                    : pageMode === 'dealer'
+                    ? '经销商服务专页：聚焦上门量尺、免费 3D 出图、城内配送与专业安装一条龙'
+                    : '品牌主站首页：保持原版式骨架，强化实拍选品目录、全国统一标价加购、24"–66" 浴室柜报价与整厨 3D 留资'}
                 </span>
               </div>
               <div className="flex items-center gap-4 text-[11px]">
@@ -263,11 +309,13 @@ export default function MockupViewer() {
                 <div className="flex items-center justify-between pb-2 text-xs font-semibold text-stone-400">
                   <span>DESKTOP MOCKUP (1440 × 900)</span>
                   <span className="text-[11px] font-mono text-stone-500">
-                    {pageMode === 'b15'
+                    {pageMode === 'video'
+                      ? 'vanstro.ca/video-guides.html'
+                      : pageMode === 'b15'
                       ? 'vanstro.ca/products/base-cabinet-b15-253/'
                       : pageMode === 'dealer'
                       ? 'vanstro.ca/dealer/winnipeg-services'
-                      : 'vanstro.ca/winnipeg-rta-cabinets'}
+                      : 'www.vanstro.ca/'}
                   </span>
                 </div>
 
@@ -284,11 +332,13 @@ export default function MockupViewer() {
                     <div className="flex-1 max-w-md mx-auto bg-stone-950/80 rounded-md px-3 py-1 border border-stone-800 text-[11px] font-mono text-stone-400 flex items-center justify-center gap-2 truncate">
                       <span className="text-emerald-500 text-[10px]">🔒</span>
                       <span>
-                        {pageMode === 'b15'
+                        {pageMode === 'video'
+                          ? 'https://www.vanstro.ca/video-guides.html'
+                          : pageMode === 'b15'
                           ? 'https://www.vanstro.ca/products/base-cabinet-b15-253/'
                           : pageMode === 'dealer'
                           ? 'https://www.vanstro.ca/dealer/winnipeg-turnkey-services'
-                          : 'https://www.vanstro.ca/winnipeg-rta-kitchen-cabinets'}
+                          : 'https://www.vanstro.ca/'}
                       </span>
                     </div>
 
@@ -343,7 +393,9 @@ export default function MockupViewer() {
           <div className="py-8 px-4 sm:px-8 max-w-[1540px] mx-auto w-full flex flex-col items-center">
             <div className="w-full flex items-center justify-between text-xs text-stone-400 mb-3">
               <span className="font-bold text-white">
-                {pageMode === 'b15'
+                {pageMode === 'video'
+                  ? 'VanStro 视频安装指南 video-guides.html (Desktop 1440px)'
+                  : pageMode === 'b15'
                   ? 'Base Cabinet B15 详情页 (Desktop 1440px)'
                   : pageMode === 'dealer'
                   ? '经销商服务专页 (Desktop 1440px)'
@@ -369,11 +421,13 @@ export default function MockupViewer() {
                 <div className="flex-1 max-w-lg mx-auto bg-stone-950 rounded-lg px-3 py-1 border border-stone-800 text-xs font-mono text-stone-300 flex items-center justify-center gap-2 truncate">
                   <span className="text-emerald-400 text-xs">🔒</span>
                   <span>
-                    {pageMode === 'b15'
+                    {pageMode === 'video'
+                      ? 'https://www.vanstro.ca/video-guides.html'
+                      : pageMode === 'b15'
                       ? 'https://www.vanstro.ca/products/base-cabinet-b15-253/'
                       : pageMode === 'dealer'
                       ? 'https://www.vanstro.ca/dealer/winnipeg-turnkey-services'
-                      : 'https://www.vanstro.ca/winnipeg-rta-kitchen-cabinets'}
+                      : 'https://www.vanstro.ca/'}
                   </span>
                 </div>
 
@@ -393,14 +447,18 @@ export default function MockupViewer() {
           <div className="py-10 px-4 flex flex-col items-center justify-center">
             <div className="text-center mb-6 space-y-1">
               <h2 className="text-lg font-bold text-white">
-                {pageMode === 'b15'
+                {pageMode === 'video'
+                  ? 'VanStro 视频安装指南 · 移动端视图 (390 × 844)'
+                  : pageMode === 'b15'
                   ? 'Base Cabinet B15 详情页 · 移动端视图 (390 × 844)'
                   : pageMode === 'dealer'
                   ? '经销商服务专页 · 移动端视图 (390 × 844)'
                   : '主站商品页 · 移动端视图 (390 × 844)'}
               </h2>
               <p className="text-xs text-stone-400">
-                模拟智能手机访问：清晰展示免费上门测量、3D出图、城内配送与安装一条龙服务
+                {pageMode === 'video'
+                  ? '模拟工地与家庭移动端访问：单手切换组装章节、查看工具清单与配套 PDF 手册'
+                  : '模拟智能手机访问：清晰展示产品规格、温尼伯自提与整厨 3D 报价流程'}
               </p>
             </div>
 

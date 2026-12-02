@@ -16,6 +16,7 @@ import CabinetHotspots from './cabinet-hotspots';
 import WarehouseMap from './warehouse-map';
 import BookingModal from './booking-modal';
 import QuoteModal from './quote-modal';
+import { VANSTRO_IMAGES } from './vanstro-images';
 import {
   Ruler,
   Layout,
@@ -253,7 +254,7 @@ export default function DealerLandingPage({
             <div className="lg:col-span-5">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-stone-200 aspect-[4/3] sm:aspect-[4/3]">
                 <Image
-                  src="/src/assets/images/vanstro_dealer_measuring_1794347664270.jpg"
+                  src={VANSTRO_IMAGES.dealerMeasuring}
                   alt="VanStro Certified Dealer conducting in-home laser measurement and 3D iPad design consultation in Winnipeg"
                   fill
                   priority
@@ -547,7 +548,7 @@ export default function DealerLandingPage({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
               <div className="lg:col-span-5 relative h-72 sm:h-80 bg-stone-900">
                 <Image
-                  src="/src/assets/images/vanstro_dealer_installation_1794347664218.jpg"
+                  src={VANSTRO_IMAGES.dealerInstallation}
                   alt="Certified Carpenter using spirit level and drill installing VanStro solid plywood Shaker cabinet in Winnipeg"
                   fill
                   className="object-cover"

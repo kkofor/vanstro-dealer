@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import Image, { type StaticImageData } from 'next/image';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import B15SpecDossier from './b15-spec-dossier';
 import B15WarrantyAccordion from './b15-warranty-accordion';
+import { VANSTRO_IMAGES } from './vanstro-images';
 import {
   Phone,
   MapPin,
@@ -41,7 +42,7 @@ interface CartItem {
   dealerName: string;
   price: number;
   qty: number;
-  image: string;
+  image: StaticImageData;
 }
 
 interface DealerLocation {
@@ -188,28 +189,28 @@ const GALLERY_IMAGES = [
     id: 'white',
     label: 'Pure White',
     caption: 'Pure White Matte Shaker · 15" W × 34½" H × 24" D',
-    src: '/src/assets/images/b15_white_shaker_front_toekick_1794585495119.jpg',
+    src: VANSTRO_IMAGES.b15WhiteToekick,
     alt: 'VanStro Base Cabinet B15 in Pure White Shaker front view',
   },
   {
     id: 'grey',
     label: 'Light Grey',
     caption: 'Contemporary Light Grey · Recessed Toe Kick',
-    src: '/src/assets/images/b15_grey_shaker_front_1794585481437.jpg',
+    src: VANSTRO_IMAGES.b15GreyFront,
     alt: 'VanStro Base Cabinet B15 in Contemporary Light Grey Shaker',
   },
   {
     id: 'interior',
     label: '¾" Plywood Core',
     caption: 'Solid Birch Plywood Box · Soft-Close DTC Hinges',
-    src: '/src/assets/images/b15_interior_joinery_1794585481775.jpg',
+    src: VANSTRO_IMAGES.b15InteriorJoinery,
     alt: 'VanStro B15 interior showing 3/4 inch birch plywood and dovetail drawer',
   },
   {
     id: 'flatpack',
     label: 'Flat-Pack Box',
     caption: 'Reinforced Carton (36" × 25" × 5") · Fits Any SUV',
-    src: '/src/assets/images/b15_flatpack_box_1794585482048.jpg',
+    src: VANSTRO_IMAGES.b15FlatpackBox,
     alt: 'VanStro B15 flat-packed carton ready for pickup at 856 Century Street Winnipeg',
   },
 ];
@@ -221,7 +222,7 @@ const COMPANION_ITEMS = [
     name: 'Sink Base Cabinet 36" (SB36)',
     dims: '36"W × 34½"H × 24"D',
     price: 340.00,
-    image: '/src/assets/images/b15_white_shaker_front_toekick_1794585495119.jpg',
+    image: VANSTRO_IMAGES.b15WhiteFront,
   },
   {
     id: 'w-1530',
@@ -229,7 +230,7 @@ const COMPANION_ITEMS = [
     name: 'Wall Cabinet 15" × 30" (W1530)',
     dims: '15"W × 30"H × 12"D',
     price: 195.00,
-    image: '/src/assets/images/b15_grey_shaker_front_1794585481437.jpg',
+    image: VANSTRO_IMAGES.wallCabinetShaker,
   },
   {
     id: 'hw-mb10',
@@ -237,7 +238,7 @@ const COMPANION_ITEMS = [
     name: 'Matte Black Bar Pulls (10-Pack)',
     dims: '160mm Center-to-Center',
     price: 45.00,
-    image: '/src/assets/images/b15_interior_joinery_1794585481775.jpg',
+    image: VANSTRO_IMAGES.cabinetHardwarePulls,
   },
   {
     id: 'tk-96',
@@ -245,7 +246,7 @@ const COMPANION_ITEMS = [
     name: 'Matching Toe Kick Trim (8 ft)',
     dims: '96"L × 4.5"H × 0.25"D',
     price: 28.00,
-    image: '/src/assets/images/b15_flatpack_box_1794585482048.jpg',
+    image: VANSTRO_IMAGES.shakerMouldingsTrim,
   },
 ];
 

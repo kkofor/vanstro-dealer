@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { ShieldCheck, Check, Layers, Wrench, Sparkles, ChevronRight } from 'lucide-react';
+import { VANSTRO_IMAGES } from './vanstro-images';
 
 interface Hotspot {
   id: string;
@@ -62,8 +63,8 @@ export default function CabinetHotspots() {
       {/* Top Banner */}
       <div className="px-6 py-4 bg-stone-950/80 border-b border-stone-800 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="text-xs uppercase font-bold tracking-wider text-[#f28a0b]">
-            Architectural Engineering
+          <span className="text-xs font-mono font-semibold text-[#f28a0b]">
+            Architectural Engineering · ¾&quot; All-Plywood
           </span>
           <h3 className="text-lg font-bold text-white">
             Anatomy of a VanStro Cabinet: ¾&quot; Solid Plywood Construction
@@ -80,7 +81,7 @@ export default function CabinetHotspots() {
         <div className="lg:col-span-7 relative min-h-[360px] sm:min-h-[420px] bg-stone-950 flex items-center justify-center p-4">
           <div className="relative w-full h-[360px] sm:h-[420px] rounded-xl overflow-hidden shadow-inner">
             <Image
-              src="/src/assets/images/vanstro_cabinet_craftsmanship_1794345756645.jpg"
+              src={VANSTRO_IMAGES.cabinetCraftsmanship}
               alt="VanStro 3/4 inch solid plywood cabinet box cutaway with soft close hinge and dovetail drawer"
               fill
               className="object-cover"
@@ -105,15 +106,10 @@ export default function CabinetHotspots() {
                 >
                   <span className="relative flex h-8 w-8 items-center justify-center">
                     <span
-                      className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                        isActive ? 'bg-[#f28a0b]' : 'bg-white/40'
-                      }`}
-                    />
-                    <span
                       className={`relative inline-flex rounded-full h-7 w-7 items-center justify-center border-2 shadow-md transition-colors ${
                         isActive
-                          ? 'bg-[#f28a0b] border-white text-white font-bold text-xs'
-                          : 'bg-[#003f3f] border-white/80 text-white font-semibold text-xs'
+                          ? 'bg-[#f28a0b] border-white text-white font-bold text-xs ring-4 ring-[#f28a0b]/30'
+                          : 'bg-[#003f3f] border-white/85 text-white font-semibold text-xs hover:bg-[#005252]'
                       }`}
                     >
                       +
@@ -153,7 +149,7 @@ export default function CabinetHotspots() {
 
             {/* Selected Spec Card */}
             <div className="pt-2">
-              <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-[#f28a0b] mb-1">
+              <span className="inline-block text-xs font-mono font-semibold text-[#f28a0b] mb-1">
                 {activeSpot.badge} Specification
               </span>
               <h4 className="text-xl font-bold text-white tracking-tight leading-snug">
